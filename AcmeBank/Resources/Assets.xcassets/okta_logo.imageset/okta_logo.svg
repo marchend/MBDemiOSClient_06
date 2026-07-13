@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 24" width="80" height="24">
+  <!-- Placeholder Okta wordmark shape (monochrome, template rendering) -->
+  <!-- Real Okta logo supplied by the build environment or design team -->
+  <text x="0" y="18"
+        font-family="Helvetica Neue, Helvetica, Arial, sans-serif"
+        font-size="18"
+        font-weight="600"
+        fill="currentColor">okta</text>
+</svg>
