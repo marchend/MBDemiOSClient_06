@@ -1,10 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Placeholder Okta wordmark — path-based geometric approximation.
+
+  IMPORTANT: This is a temporary placeholder constructed from SVG <path>
+  elements so that Xcode's asset compiler can rasterise it reliably.
+  The real official Okta logo must be sourced from the design team / Okta
+  brand kit and committed before this feature branch ships to any external
+  environment.  See review comment on PR #2 and Okta brand-compliance
+  guidance: https://www.okta.com/brand/
+
+  Using <path> instead of <text> avoids font-dependency issues in Xcode's
+  SVG template compiler.
+-->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 24" width="80" height="24">
-  <!-- Placeholder Okta wordmark shape (monochrome, template rendering) -->
-  <!-- Real Okta logo supplied by the build environment or design team -->
-  <text x="0" y="18"
-        font-family="Helvetica Neue, Helvetica, Arial, sans-serif"
-        font-size="18"
-        font-weight="600"
-        fill="currentColor">okta</text>
+  <!-- "o" — circle -->
+  <circle cx="9" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2.5"/>
+  <!-- "k" — vertical bar + two diagonal strokes -->
+  <line x1="22" y1="5"  x2="22" y2="19" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="22" y1="12" x2="29" y2="6"  stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="22" y1="12" x2="29" y2="19" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- "t" — vertical bar + horizontal crossbar -->
+  <line x1="36" y1="5"  x2="36" y2="19" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="32" y1="9"  x2="40" y2="9"  stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- "a" — circle + right-side stroke -->
+  <circle cx="51" cy="14" r="5.5" fill="none" stroke="currentColor" stroke-width="2.5"/>
+  <line x1="56.5" y1="8.5" x2="56.5" y2="19" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
 </svg>
