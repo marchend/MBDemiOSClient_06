@@ -4,7 +4,7 @@ import XCTest
 ///
 /// Covers field interaction, button enable/disable, password visibility
 /// toggle, and error-banner visibility.  No real Okta or network calls
-/// are made \u2014 the `onSignIn` closure in this build is a no-op stub.
+/// are made — the `onSignIn` closure in this build is a no-op stub.
 final class LoginViewUITests: XCTestCase {
 
     private var app: XCUIApplication!
@@ -13,6 +13,7 @@ final class LoginViewUITests: XCTestCase {
         super.setUp()
         continueAfterFailure = false
         app = XCUIApplication()
+        app.launchArguments += ["-UITestMode", "YES"]
         app.launch()
     }
 

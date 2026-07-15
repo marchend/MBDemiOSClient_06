@@ -86,7 +86,7 @@ struct LoginView: View {
 
             Text("A")
                 .font(.title.bold())
-                .foregroundStyle(Color.white)
+                .foregroundStyle(Color.acmeSurface)
         }
         .accessibilityLabel("Acme Bank logo")
     }
@@ -107,7 +107,7 @@ struct LoginView: View {
                     .autocorrectionDisabled()
                     .textInputAutocapitalization(.never)
                     .padding()
-                    .background(Color.white)
+                    .background(Color.acmeSurface)
                     .overlay(
                         RoundedRectangle(cornerRadius: 8)
                             .stroke(Color(.separator))
@@ -144,7 +144,7 @@ struct LoginView: View {
                     .frame(minWidth: 44, minHeight: 44)
                 }
                 .padding()
-                .background(Color.white)
+                .background(Color.acmeSurface)
                 .overlay(
                     RoundedRectangle(cornerRadius: 8)
                         .stroke(Color(.separator))
@@ -176,7 +176,7 @@ struct LoginView: View {
         } label: {
             Text("Sign in")
                 .font(.headline)
-                .foregroundStyle(Color.white)
+                .foregroundStyle(Color.acmeSurface)
                 .frame(maxWidth: .infinity)
                 .padding()
                 .background(

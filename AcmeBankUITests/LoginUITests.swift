@@ -98,8 +98,8 @@ final class LoginUITests: XCTestCase {
             "Password field should start as a secure text field"
         )
 
-        // Tap the toggle button.
-        let toggleButton = app.buttons["Show password"]
+        // Tap the toggle button — query by accessibility identifier (stable, localisation-safe).
+        let toggleButton = app.buttons["showPasswordButton"]
         XCTAssertTrue(toggleButton.waitForExistence(timeout: 5))
         toggleButton.tap()
 
@@ -109,8 +109,8 @@ final class LoginUITests: XCTestCase {
             "Password field should become a plain text field after tapping show"
         )
 
-        // Tap again to hide.
-        let hideButton = app.buttons["Hide password"]
+        // Tap again to hide — query by accessibility identifier.
+        let hideButton = app.buttons["hidePasswordButton"]
         XCTAssertTrue(hideButton.waitForExistence(timeout: 5))
         hideButton.tap()
 
