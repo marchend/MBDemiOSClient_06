@@ -14,16 +14,20 @@
 #   OKTA_SCOPES       — e.g. openid profile email offline_access
 #
 # No credential ever reaches a committed source file via this script.
-# The built Info.plist is written into ${TARGET_BUILD_DIR}/${INFOPLIST_PATH}
+# The built Info.plist is written into ${BUILT_PRODUCTS_DIR}/${INFOPLIST_PATH}
 # which lives in DerivedData — not in the source tree.
 
 set -euo pipefail
 
-BUILT_PLIST="${TARGET_BUILD_DIR}/${INFOPLIST_PATH}"
+# Use BUILT_PRODUCTS_DIR (Xcode resolves this regardless of build action and
+# phase ordering) rather than TARGET_BUILD_DIR, which may not yet exist when
+# custom Run Script phases execute before Copy Bundle Resources.
+BUILT_PLIST="${BUILT_PRODUCTS_DIR}/${INFOPLIST_PATH}"
 
 if [ ! -f "${BUILT_PLIST}" ]; then
-  echo "warning: inject_okta_config.sh — built Info.plist not found at ${BUILT_PLIST}; skipping injection."
-  exit 0
+  echo "error: inject_okta_config.sh — built Info.plist not found at ${BUILT_PLIST}." >&2
+  echo "error: Ensure the 'Inject Okta Config' Run Script phase is ordered after 'Copy Bundle Resources'." >&2
+  exit 1
 fi
 
 # Helper: write a string value into the plist at the given key.

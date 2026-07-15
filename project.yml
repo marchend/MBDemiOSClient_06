@@ -6,7 +6,7 @@ options:
 packages:
   okta-mobile-swift:
     url: https://github.com/okta/okta-mobile-swift
-    from: 1.8.0
+    from: 2.0.0
 targets:
   AcmeBank:
     type: application
@@ -33,7 +33,7 @@ targets:
         script: |
           bash "${SRCROOT}/Scripts/inject_okta_config.sh"
         runOnlyWhenInstalling: false
-        showEnvVars: true
+        showEnvVars: false
   AcmeBankTests:
     type: bundle.unit-test
     platform: iOS
