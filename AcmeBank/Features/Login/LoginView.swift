@@ -8,10 +8,20 @@ import SwiftUI
 ///
 /// All mutable state lives in `LoginViewModel`; this view contains zero
 /// business logic.  Navigation is driven by the `onSignIn` closure injected
-/// into the ViewModel by the Coordinator.
+/// at the call site and forwarded to the ViewModel.
 struct LoginView: View {
 
-    @StateObject var viewModel: LoginViewModel
+    @StateObject private var viewModel: LoginViewModel
+
+    /// Creates a `LoginView` with the given sign-in handler.
+    ///
+    /// - Parameter onSignIn: Called when the user taps **Sign in** with valid
+    ///   credentials.  Arguments: `(username, password, keepSignedIn)`.
+    init(onSignIn: @escaping (String, String, Bool) -> Void = { _, _, _ in }) {
+        let vm = LoginViewModel()
+        vm.onSignIn = onSignIn
+        _viewModel = StateObject(wrappedValue: vm)
+    }
 
     var body: some View {
         ZStack {
@@ -23,11 +33,24 @@ struct LoginView: View {
                 // MARK: - Okta branding header
                 OktaBrandingHeader()
 
+                Divider()
+
                 ScrollView {
                     VStack(spacing: 24) {
 
                         // MARK: - Logo
                         logoSection
+
+                        // MARK: - Title + subtitle
+                        VStack(spacing: 4) {
+                            Text("Acme Bank")
+                                .font(.title.bold())
+                                .foregroundStyle(Color(.label))
+
+                            Text("Sign in to your account")
+                                .font(.subheadline)
+                                .foregroundStyle(Color(.secondaryLabel))
+                        }
 
                         // MARK: - Form
                         formSection
@@ -40,15 +63,17 @@ struct LoginView: View {
                         signInButton
 
                         Spacer(minLength: 32)
-
-                        // MARK: - Footer
-                        OktaBrandingFooter()
                     }
                     .padding(.top, 32)
                 }
+                .ignoresSafeArea(.keyboard)
             }
         }
         .navigationBarHidden(true)
+        // Footer pinned to the bottom of the safe area
+        .safeAreaInset(edge: .bottom) {
+            OktaBrandingFooter()
+        }
     }
 
     // MARK: - Logo section
@@ -57,11 +82,11 @@ struct LoginView: View {
         ZStack {
             HexagonShape()
                 .fill(Color.acmeNavy)
-                .frame(width: 80, height: 80)
+                .frame(width: 72, height: 72)
 
             Text("A")
-                .font(.system(size: 36, weight: .bold))
-                .foregroundStyle(Color.acmeSurface)
+                .font(.title.bold())
+                .foregroundStyle(Color.white)
         }
         .accessibilityLabel("Acme Bank logo")
     }
@@ -74,17 +99,18 @@ struct LoginView: View {
             // Username field
             VStack(alignment: .leading, spacing: 4) {
                 Text("Username")
-                    .font(.acmeCaption)
-                    .foregroundStyle(Color.acmeSubtext)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Color(.label))
 
-                TextField("Enter your username", text: $viewModel.username)
-                    .textContentType(.username)
-                    .autocapitalization(.none)
-                    .disableAutocorrection(true)
+                TextField("name@acmebank.com", text: $viewModel.username)
+                    .keyboardType(.emailAddress)
+                    .autocorrectionDisabled()
+                    .textInputAutocapitalization(.never)
                     .padding()
-                    .background(
-                        RoundedRectangle(cornerRadius: 10, style: .continuous)
-                            .fill(Color.acmeSurface)
+                    .background(Color.white)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 8)
+                            .stroke(Color(.separator))
                     )
                     .accessibilityIdentifier("usernameField")
             }
@@ -92,8 +118,8 @@ struct LoginView: View {
             // Password field
             VStack(alignment: .leading, spacing: 4) {
                 Text("Password")
-                    .font(.acmeCaption)
-                    .foregroundStyle(Color.acmeSubtext)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Color(.label))
 
                 HStack {
                     Group {
@@ -111,26 +137,33 @@ struct LoginView: View {
                         viewModel.isPasswordVisible.toggle()
                     } label: {
                         Image(systemName: viewModel.isPasswordVisible ? "eye.slash" : "eye")
-                            .foregroundStyle(Color.acmeSubtext)
+                            .foregroundStyle(Color(.secondaryLabel))
                     }
                     .accessibilityLabel(viewModel.isPasswordVisible ? "Hide password" : "Show password")
+                    .accessibilityIdentifier(viewModel.isPasswordVisible ? "hidePasswordButton" : "showPasswordButton")
                     .frame(minWidth: 44, minHeight: 44)
                 }
                 .padding()
-                .background(
-                    RoundedRectangle(cornerRadius: 10, style: .continuous)
-                        .fill(Color.acmeSurface)
+                .background(Color.white)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 8)
+                        .stroke(Color(.separator))
                 )
             }
 
             // Keep Signed In toggle
-            Toggle(isOn: $viewModel.keepSignedIn) {
+            HStack(spacing: 8) {
+                Toggle("", isOn: $viewModel.keepSignedIn)
+                    .labelsHidden()
+                    .accessibilityIdentifier("keepSignedInToggle")
+
                 Text("Keep me signed in")
-                    .font(.acmeBody)
-                    .foregroundStyle(Color.acmeText)
+                    .font(.subheadline)
+                    .foregroundStyle(Color(.label))
+
+                Spacer()
             }
-            .tint(Color.acmeNavy)
-            .accessibilityIdentifier("keepSignedInToggle")
+            .padding(.horizontal, 2)
         }
         .padding(.horizontal)
     }
@@ -141,15 +174,15 @@ struct LoginView: View {
         Button {
             viewModel.signIn()
         } label: {
-            Text("Sign In")
-                .font(.acmeHeadline)
-                .foregroundStyle(Color.acmeSurface)
+            Text("Sign in")
+                .font(.headline)
+                .foregroundStyle(Color.white)
                 .frame(maxWidth: .infinity)
-                .frame(height: 50)
+                .padding()
                 .background(
-                    RoundedRectangle(cornerRadius: 12, style: .continuous)
-                        .fill(viewModel.canSignIn ? Color.acmeNavy : Color.acmeSubtext)
+                    viewModel.canSignIn ? Color.acmeNavy : Color(.systemGray3)
                 )
+                .cornerRadius(10)
         }
         .disabled(!viewModel.canSignIn)
         .padding(.horizontal)
@@ -158,5 +191,5 @@ struct LoginView: View {
 }
 
 #Preview {
-    LoginView(viewModel: LoginViewModel())
+    LoginView()
 }
